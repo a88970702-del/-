@@ -183,6 +183,12 @@ nav{left:0;right:0;bottom:0;max-width:none;border-radius:22px 22px 0 0;padding:6
 #lock .link{width:auto;color:#1d6fe0}
 .spin{width:64px;height:64px;border-radius:50%;border:7px solid #d6e8ff;border-top-color:#1d6fe0;animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
 [data-theme=dark] #lock{background-color:#000}[data-theme=dark] #lock h2{color:#fff}
+.who2{text-align:center;color:var(--ink);margin-bottom:6vh}.who2 .i{width:64px;height:64px;display:block;margin:0 auto 10px}.who2 b{font-size:22px;font-weight:900}
+#lock h2,[data-theme=dark] #lock h2{color:var(--ink);font-size:21px;font-weight:900}#lock p{min-height:36px;text-align:center;margin:8px 24px;font-size:14px}
+.dots{gap:28px}.dots i{width:14px;height:14px;border:0;background:#97a3b8;transition:background .35s,transform .35s cubic-bezier(.2,2,.4,1)}.dots i.f{background:#1d6fe0;transform:scale(1.35)}
+.pad{grid-template-columns:repeat(3,1fr);width:min(100%,360px);gap:2vh 0;margin-top:2vh}
+.pad button,[data-theme=dark] .pad button{height:min(72px,10vh);background:transparent;border:0;border-radius:40px;color:#1857c4;font-size:36px;font-weight:600;transition:background .35s,transform .25s}
+.pad button:active{background:#1d6fe022;transform:scale(.9)}.pad .txt{font-size:17px;font-weight:700}[data-theme=dark] .pad button{color:#fff}
 </style></head><body>
 <div class="blob" style="width:220px;height:220px;background:#7cc4ff;top:-40px;left:-60px"></div><div class="blob" style="width:260px;height:260px;background:#b9d4ff;bottom:60px;right:-90px"></div>
 <main><div class="brand">Мой дневник</div><h1><span id="title"></span><small id="date"></small></h1><div id="view"></div></main><div id="welcome"><h2>Мой дневник</h2><button data-a="start">Войти или зарегистрироваться</button><button data-a="later">Позже</button></div><button id="burger" data-a="menu" aria-label="Меню" hidden>☰</button><div id="shade" hidden></div><aside id="side" aria-label="Меню"></aside><div id="lock" hidden></div><div id="hello" role="status"></div><nav id="nav"></nav>
@@ -471,18 +477,23 @@ document.addEventListener("change",e=>{const t=e.target;if(t.id==="photo"&&t.fil
  if(tm!==undefined){if(t.value)T[n][tm]=t.value}else{const day=D[eday]=D[eday]||{},l=day[n]||["",""];l[f]=t.value.trim();if(l[0])day[n]=l;else if(f==="0")delete day[n];else day[n]=l}saveSched()});
 document.addEventListener("change",async e=>{if(e.target.id!=="avaf"||!e.target.files[0])return;try{const img=await createImageBitmap(e.target.files[0]),c=document.createElement("canvas"),m=Math.min(img.width,img.height);c.width=c.height=256;c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);ava=c.toDataURL("image/jpeg",.85);localStorage.ava=ava}catch(x){}draw()});
 let pin="",lmode="",buf="",first="",sure=false;try{pin=localStorage.pin||""}catch(e){}
-function paintLock(msg){const t=lmode==="unlock"?"Введи код-пароль":lmode==="off"?"Введи код, чтобы убрать":first?"Повтори код":"Придумай код из 4 цифр";
- $("lock").innerHTML=`<h2>${t}</h2><div class="dots ${msg?"shake":""}">${[0,1,2,3].map(i=>`<i class="${i<buf.length?"f":""}"></i>`).join("")}</div><p>${msg||"&nbsp;"}</p><div class="pad">${[1,2,3,4,5,6,7,8,9,"",0,"←"].map(k=>k===""?"<span></span>":`<button data-k="${k}">${k}</button>`).join("")}</div>${lmode==="unlock"?`<button class="link" data-a="forgot">${sure?"Стереть все данные дневника? Нажми ещё раз":"Забыл код?"}</button>`:`<button class="link" data-a="pincancel">Отмена</button>`}`}
-function lock(m){lmode=m;buf="";first="";sure=false;const l=$("lock");l.hidden=false;l.className="";paintLock()}
+function paintLock(msg){const l=$("lock"),t=lmode==="unlock"?"Введите код":lmode==="off"?"Введите код, чтобы убрать":first?"Повторите код":"Придумайте код";
+ if(!l.querySelector(".pad"))l.innerHTML=`<div class="who2"><svg class="i" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="18" r="7"/><path d="M9 39q3-11 15-11t15 11"/></svg><b>${esc(user?.fn||"")}</b></div><h2></h2><div class="dots">${"<i></i>".repeat(4)}</div><p></p><div class="pad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join("")}<button class="txt" data-a="${lmode==="unlock"?"forgot":"pincancel"}">${lmode==="unlock"?"Выйти":"Отмена"}</button><button data-k="0">0</button><button data-k="←" aria-label="Стереть">←</button></div>`;
+ l.querySelector("h2").textContent=t;l.querySelector("p").textContent=sure?"Выход сотрёт все данные дневника. Нажми «Выйти» ещё раз":msg||"";dots();
+ if(msg){const d=l.querySelector(".dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}}
+function dots(){$("lock").querySelectorAll(".dots i").forEach((e,i)=>e.classList.toggle("f",i<buf.length))}
+function lock(m){lmode=m;buf="";first="";sure=false;const l=$("lock");l.hidden=false;l.className="";l.innerHTML="";paintLock()}
+let lastWait=0;
 function unlock(){lmode="";$("lock").innerHTML='<div class="spin" role="status" aria-label="Загрузка"></div>';
- setTimeout(()=>{tab=0;shown="";draw();$("lock").className="gone";setTimeout(()=>$("lock").hidden=true,600)},1200)}
-function key(k){if(!lmode||buf.length>3&&k!=="←")return;buf=k==="←"?buf.slice(0,-1):buf+k;paintLock();if(buf.length<4)return;
+ const w=[500,1000,1500,2000,2500,3000].filter(x=>x!==lastWait);lastWait=w[Math.random()*w.length|0];
+ setTimeout(()=>{tab=0;shown="";draw();$("lock").className="gone";setTimeout(()=>$("lock").hidden=true,600)},lastWait)}
+function key(k){if(!lmode||buf.length>3&&k!=="←")return;buf=k==="←"?buf.slice(0,-1):buf+k;dots();if(buf.length<4)return;
  setTimeout(()=>{if(buf.length<4||!lmode)return;const c=buf;buf="";
   if(lmode==="set"){if(!first){first=c;return paintLock()}if(c!==first){first="";return paintLock("Коды не совпали")}pin=c;try{localStorage.pin=pin}catch(e){}}
   else if(c!==pin)return paintLock("Неверный код");
   else if(lmode==="unlock")return unlock();
   else{pin="";try{localStorage.removeItem("pin")}catch(e){}}
-  lmode="";$("lock").hidden=true;draw()},180)}
+  lmode="";$("lock").hidden=true;draw()},450)}
 let away=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)away=Date.now();else if(pin&&away&&Date.now()-away>60000)lock("unlock")});
 function profile(){if(only)return account()+`<button class="link" data-a="back">Назад</button>`;return account()+`<div class="row two"><button class="big" data-tab="10">Посмотреть оценки</button><button class="big" data-tab="12">Статистика</button></div>`+"<h3>Учёба и каникулы</h3>"+rest()}
 const V=[["Сегодня","today",home],["Уроки","cal",week],["Отдых","sun",fungames],["Ещё","more",more],["Портфель","club",bag],["Звонки","bell",bells],["Игра","way",game],["Досуг","sun",fun],["Настройки","gear",settings],["Аккаунт","user",profile],["Оценки","user",gradesView],["Расписание","cal",editor],["Статистика","user",statsView]];
