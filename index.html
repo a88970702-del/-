@@ -150,6 +150,14 @@ body.only .regform{min-height:calc(100dvh - 70px - env(safe-area-inset-top,0px))
 [data-theme=dark] .blob{background:#4f7dff!important;opacity:.35}
 [data-theme=dark] :is(.glass,.check[aria-pressed=true]){background:linear-gradient(135deg,#ffffff1f,#ffffff08);border:1px solid #9db8ff33;box-shadow:0 8px 24px #0006}
 [data-theme=dark] nav{background:#121a36e6;border:1px solid #9db8ff33}[data-theme=dark] #side{background:#111936}[data-theme=dark] :is(h1,.brand,.pick,.jr b,#welcome h2){color:#a9c6ff}[data-theme=dark] #welcome{background:linear-gradient(165deg,#0a1024,#1b1446)}
+#welcome,#hello,body.only{background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20390%20800%27%20preserveAspectRatio%3D%27none%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-10%2040C60%2090%2010%20190%2050%20270S-5%20420%2025%20520%27%20stroke%3D%27%231d6fe0%27%20stroke-width%3D%272%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M-10%200C90%2080%2025%20190%2070%20290%27%20stroke%3D%27%238cc4ff%27%20stroke-width%3D%275%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M-10%20560C70%20610%200%20690%2080%20810%27%20stroke%3D%27%231d6fe0%27%20stroke-width%3D%273%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M-10%20640C50%20690%2010%20740%2040%20810%27%20stroke%3D%27%238cc4ff%27%20stroke-width%3D%2712%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M400%2020C320%20110%20385%20190%20345%20300S400%20430%20370%20520%27%20stroke%3D%27%238cc4ff%27%20stroke-width%3D%274%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M400%20110C350%20170%20390%20240%20380%20300%27%20stroke%3D%27%231d6fe0%27%20stroke-width%3D%2714%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M400%20540C310%20620%20390%20690%20300%20810%27%20stroke%3D%27%231d6fe0%27%20stroke-width%3D%272%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M400%20650C350%20690%20385%20750%20345%20810%27%20stroke%3D%27%238cc4ff%27%20stroke-width%3D%278%27%20opacity%3D%27.55%27/%3E%3C/svg%3E") center/100% 100% no-repeat fixed}
+body.only .blob{display:none}#hello{color:#1d6fe0;font-family:Montserrat,system-ui,sans-serif}
+[data-theme=dark] :is(#welcome,#hello,body.only){background:#0c1430 url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20390%20800%27%20preserveAspectRatio%3D%27none%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M-10%2040C60%2090%2010%20190%2050%20270S-5%20420%2025%20520%27%20stroke%3D%27%231d6fe0%27%20stroke-width%3D%272%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M-10%200C90%2080%2025%20190%2070%20290%27%20stroke%3D%27%238cc4ff%27%20stroke-width%3D%275%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M-10%20560C70%20610%200%20690%2080%20810%27%20stroke%3D%27%231d6fe0%27%20stroke-width%3D%273%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M-10%20640C50%20690%2010%20740%2040%20810%27%20stroke%3D%27%238cc4ff%27%20stroke-width%3D%2712%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M400%2020C320%20110%20385%20190%20345%20300S400%20430%20370%20520%27%20stroke%3D%27%238cc4ff%27%20stroke-width%3D%274%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M400%20110C350%20170%20390%20240%20380%20300%27%20stroke%3D%27%231d6fe0%27%20stroke-width%3D%2714%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M400%20540C310%20620%20390%20690%20300%20810%27%20stroke%3D%27%231d6fe0%27%20stroke-width%3D%272%27%20opacity%3D%27.55%27/%3E%3Cpath%20d%3D%27M400%20650C350%20690%20385%20750%20345%20810%27%20stroke%3D%27%238cc4ff%27%20stroke-width%3D%278%27%20opacity%3D%27.55%27/%3E%3C/svg%3E") center/100% 100% no-repeat fixed}[data-theme=dark] #hello{color:#a9c6ff}
+.sug,[data-theme=dark] .sug{background:linear-gradient(#5aaaff,#1d6fe0);color:#fff}
+.save{display:block;flex:none;margin:30px auto 0;padding:10px 34px;font-size:15px;background:linear-gradient(#5aaaff,#1d6fe0);color:#fff}
+.marks button{flex-basis:62px;height:56px;line-height:1.1}.marks small{display:block;font-size:9px;color:var(--mut)}
+.two button{padding:11px 6px;font-size:14px}.who{font-size:20px;font-weight:800;margin:8px 0}
+.st{display:flex;align-items:center;gap:10px;font-weight:700}.st .year{flex:1}
 </style></head><body>
 <div class="blob" style="width:220px;height:220px;background:#7cc4ff;top:-40px;left:-60px"></div><div class="blob" style="width:260px;height:260px;background:#b9d4ff;bottom:60px;right:-90px"></div>
 <main><div class="brand">Мой дневник</div><h1><span id="title"></span><small id="date"></small></h1><div id="view"></div></main><div id="welcome"><h2>Мой дневник</h2><button data-a="start">Войти или зарегистрироваться</button><button data-a="later">Позже</button></div><button id="burger" data-a="menu" aria-label="Меню" hidden>☰</button><div id="shade" hidden></div><aside id="side" aria-label="Меню"></aside><div id="hello" role="status"></div><nav id="nav"></nav>
@@ -244,7 +252,7 @@ function bells(){const u=Object.keys(T).filter(n=>Object.values(D).some(d=>d[n])
 function info(){const count={};let week=0;for(let d=1;d<6;d++)lessons(d).forEach(l=>{count[l.name]=(count[l.name]||0)+1;week++});
  const top=Object.entries(count).sort((a,b)=>b[1]-a[1])[0];
  let study=0;const d=new Date();d.setHours(12,0,0,0);const end=date("2027-05-26");end.setHours(23);for(;d<=end;d.setDate(d.getDate()+1))if(!offday(d)&&lessons(d.getDay()).length)study++;
- return year()+`<div class="tiles">${item("cal",study,"учебных дней до лета")}${item("cal",week,"уроков в неделю")}${item("sun",Math.max(0,Math.ceil((date("2027-05-27")-Date.now())/864e5))+" дн.","до лета")}</div><div class="row"><button data-tab="10" class="big">Посмотреть оценки</button></div><h3>Уроков в неделю</h3><div class="tiles">${Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([n,c])=>item(IC[n],c+" в неделю",n)).join("")}</div>`}
+ return year()+`<div class="tiles">${item("cal",study,"учебных дней до лета")}${item("cal",week,"уроков в неделю")}${item("sun",Math.max(0,Math.ceil((date("2027-05-27")-Date.now())/864e5))+" дн.","до лета")}</div><h3>Уроков в неделю</h3><div class="tiles">${Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([n,c])=>item(IC[n],c+" в неделю",n)).join("")}</div>`}
 function rest(){const t=new Date();t.setHours(0,0,0,0);return info()+H.map(([n,a,b,i])=>{const left=Math.round((date(a)-t)/864e5);return item(i==="leaf"?"flower":i,n+" каникулы!",`${fmt(date(a))} – ${fmt(date(b))}<br>${t>date(b)?"Прошли":left>0?"Через "+left+" дн.":"Идут сейчас"}`)}).join("")}
 function year(){const a=date("2026-09-01"),b=date("2027-05-26"),p=Math.min(100,Math.max(0,Math.round((Date.now()-a)/(b-a)*100)));
  return`<div class="glass"><b>Учебный год пройден на ${p}%</b><div class="year"><i style="width:${p}%"></i></div><small>До 26 мая 2027 года</small></div>`}
@@ -267,7 +275,7 @@ function account(){if(user)return((t,s)=>`<div class="glass item">${ava?`<img cl
 const norm=s=>s.toLowerCase().replace(/ё/g,"е").trim();
 function suggest(id){const q=norm(draft[id]||""),box=$(id==="reg"?"sr":"sc2");
  const list=id==="reg"?Object.keys(REG):REG[draft.reg]||[...new Set(Object.values(REG).flat())];
- box.innerHTML=!q&&!(id==="city"&&REG[draft.reg])?"":list.filter(x=>norm(x).startsWith(q)).slice(0,id==="reg"?6:30).map(x=>`<button class="sug" data-pick="${id}" data-v="${x}">${x}</button>`).join("")||"<small>Ничего не найдено</small>"}
+ box.innerHTML=!q?"":list.filter(x=>norm(x).startsWith(q)).slice(0,id==="reg"?6:30).map(x=>`<button class="sug" data-pick="${id}" data-v="${x}">${x}</button>`).join("")||"<small>Ничего не найдено</small>"}
 document.addEventListener("input",e=>{const id=e.target.id;draft[id]=e.target.value;if(id==="reg"){draft.city="";$("city").value="";$("sc2").innerHTML=""}if(id==="reg"||id==="city"){suggest(id);e.target.scrollIntoView?.({block:"start",behavior:"smooth"})}});
 document.addEventListener("change",e=>{if(e.target.id==="dt"&&e.target.value){pick=start=e.target.value;draw()}});
 document.addEventListener("focusin",e=>{if(e.target.id==="city")suggest("city")});
@@ -289,12 +297,14 @@ function extra(b){
  if(x.sub){sub=+x.sub;draw();return true}
  if(x.mv){slide(x.mv);return true}
  if(x.sq){chessTap(+x.sq);return true}
+ if(x.gt){gtype=x.gt;draw();return true}
+ if(x.gk){gk=+x.gk;draw();return true}
  if(x.gs){gs=x.gs;pend=[];draw();return true}
  if(x.a==="glist"){gs=null;pend=[];draw();return true}
  if(x.a==="gsave"){marks[gs]=(marks[gs]||[]).concat(pend);pend=[];try{localStorage.marks=JSON.stringify(marks)}catch(e){}gs=null;draw();return true}
  if(x.tdel){trains.splice(+x.tdel,1);try{localStorage.trains=JSON.stringify(trains)}catch(e){}draw();return true}
  if(x.a==="tadd"){const a=$("ta").value,z=$("tb").value;if(a&&z>a){trains.push({d:+$("td").value,a,b:z});try{localStorage.trains=JSON.stringify(trains)}catch(e){}draw()}return true}
- if(x.mark||x.rm){const l=marks[gs]=marks[gs]||[];if(x.rm){const i=+x.rm;if(i<l.length)l.splice(i,1);else pend.splice(i-l.length,1)}else if(x.mark==="back"){if(pend.length)pend.pop();else l.pop()}else if(x.mark==="clear"){l.length=0;pend=[]}else{pend.push(+x.mark+(dbl?10:0));dbl=false}try{localStorage.marks=JSON.stringify(marks)}catch(e){}draw();return true}
+ if(x.mark||x.rm){const l=marks[gs]=marks[gs]||[];if(x.rm){const i=+x.rm;if(i<l.length)l.splice(i,1);else pend.splice(i-l.length,1)}else if(x.mark==="back"){if(pend.length)pend.pop();else l.pop()}else if(x.mark==="clear"){l.length=0;pend=[]}else{pend.push({v:+x.mark,k:gk,t:gtype})}try{localStorage.marks=JSON.stringify(marks)}catch(e){}draw();return true}
  if(x.a==="menu"||x.a==="closemenu"){menu=x.a==="menu";side();return true}
  if(x.a==="edit"||x.a==="out")menu=false;
  if(x.ed){eday=+x.ed;draw();return true}
@@ -372,20 +382,28 @@ function chessTap(i){if(msg==="Бот думает…")return;if(mine(cb[i],me))
 function fungames(){return`<div class="row">${["Пары","2048","Шахматы","Досуг"].map((t,i)=>`<button data-sub="${i}" aria-pressed="${sub===i}">${t}</button>`).join("")}</div>`+[game,g2048,chess,fun][sub]()}
 function install(){return`<div class="glass"><b>Установить как приложение</b><p><b>iPhone:</b> открой ссылку на дневник в Safari, нажми «Поделиться», потом «На экран „Домой“» и «Добавить».</p><p><b>Android:</b> открой ссылку в Chrome, нажми ⋮, потом «Добавить на главный экран».</p><small>Это значок-ярлык: дневник открывается через интернет.</small></div>`}
 let marks={},subj="Все";try{marks=JSON.parse(localStorage.marks||"{}")}catch(e){}
-let dbl=false,gs=null,pend=[];
-function calc(list){let s=0,w=0;list.forEach(m=>{const k=m>10?2:1;s+=m%10*k;w+=k});const a=w?s/w:0;return[a?a.toFixed(2).replace(".",","):"—",a?Math.floor(a+.5):"—"]}
-const chips=(l,del)=>l.map((m,i)=>`<button ${del?`data-rm="${i}"`:"disabled"}>${m%10}${m>10?"<sup>×2</sup>":""}</button>`).join("");
-function gradesView(){if(!gs){const own=[1,2,3,4,5,6].flatMap(d=>lessons(d).map(l=>l.name)).filter(n=>!/разгов|рмг/i.test(n));
- const names=[...new Set([...(own.length?own:["Русский язык","Литература","Математика","Английский язык","История","География","Биология","Физкультура","Труд","ИЗО","Музыка"]),...Object.keys(marks).filter(k=>k!=="Все"&&marks[k].length)])];
- return`<button class="link" data-tab="9">← Назад в аккаунт</button>`+names.map(n=>{const[a,p]=calc(marks[n]||[]);return`<button class="glass jr" data-gs="${esc(n)}">${ic(IC[n])}<span>${esc(n)}</span><b>${a} → ${p}</b></button>`}).join("")}
- const list=(marks[gs]||[]).concat(pend),[a,p]=calc(list);
+let gs=null,pend=[],gtype="o",gk=1;
+const TYPES={o:["Ответ на уроке","ответ"],d:["Диктант","дикт."],k:["Контрольная","контр."]};
+const nm=m=>typeof m==="number"?{v:m%10,k:m>10?2:1,t:"o"}:m;
+const avgOf=list=>{let s=0,w=0;list.map(nm).forEach(m=>{s+=m.v*m.k;w+=m.k});return w?s/w:0};
+function calc(list){const a=avgOf(list);return[a?(Math.floor(a*10+1e-9)/10).toFixed(1).replace(".",","):"—",a?Math.floor(a+.5+1e-9):"—"]}
+const subjects=()=>{const own=[1,2,3,4,5,6].flatMap(d=>lessons(d).map(l=>l.name)).filter(n=>!/разгов|рмг/i.test(n));
+ return[...new Set([...(own.length?own:["Русский язык","Литература","Математика","Английский язык","История","География","Биология","Физкультура","Труд","ИЗО","Музыка"]),...Object.keys(marks).filter(k=>k!=="Все"&&marks[k].length)])]};
+function gradesView(){if(!gs)return`<button class="link" data-tab="9">← Назад в аккаунт</button>`+subjects().map(n=>{const[a,p]=calc(marks[n]||[]);return`<button class="glass jr" data-gs="${esc(n)}">${ic(IC[n])}<span>${esc(n)}</span><b>${a} → ${p}</b></button>`}).join("");
+ const list=(marks[gs]||[]).concat(pend),[a,p]=calc(list),dict=/русск|матем|алгебр|геометр|англ/i.test(gs);if(!dict&&gtype==="d")gtype="o";
  return`<div class="gr"><button class="link" data-a="glist">← Все предметы</button><h3>${esc(gs)}</h3><div class="sum"><div><b>${a}</b>Ср. балл</div><span>→</span><div><b>${p}</b>Прогноз</div></div>
-<div class="marks">${chips(list,true)||"<small>Добавь оценки и нажми «Сохранить»</small>"}</div><div class="row"><button data-a="dbl" aria-pressed="${dbl}">Контрольная ×2</button></div>
-<div class="keys">${[2,3,4,5].map(n=>`<button data-mark="${n}">${n}</button>`).join("")}<button data-mark="back" aria-label="Стереть">←</button><button data-mark="clear">Очистить</button></div><div class="row"><button class="big" data-a="gsave">Сохранить</button></div></div>`}
+<div class="marks">${list.map(nm).map((m,i)=>`<button data-rm="${i}" aria-label="Удалить оценку ${m.v}">${m.v}<small>${TYPES[m.t][1]} ×${String(m.k).replace(".",",")}</small></button>`).join("")||"<small>Добавь оценки и нажми «Сохранить»</small>"}</div>
+<div class="row">${Object.entries(TYPES).filter(([t])=>t!=="d"||dict).map(([t,v])=>`<button data-gt="${t}" aria-pressed="${gtype===t}">${v[0]}</button>`).join("")}</div>
+<div class="row">${[1,1.5,2,3].map(k=>`<button data-gk="${k}" aria-pressed="${gk===k}">×${String(k).replace(".",",")}</button>`).join("")}</div>
+${gtype==="d"?"<small>За диктант введи две оценки подряд</small>":""}
+<div class="keys">${[2,3,4,5].map(n=>`<button data-mark="${n}">${n}</button>`).join("")}<button data-mark="back" aria-label="Стереть">←</button><button data-mark="clear">Очистить</button></div><button class="save" data-a="gsave">Сохранить</button></div>`}
+function statsView(){const names=Object.keys(marks).filter(k=>k!=="Все"&&marks[k].length),all=names.flatMap(n=>marks[n]).map(nm);
+ const back=`<button class="link" data-tab="9">← Назад в аккаунт</button>`;if(!all.length)return back+`<div class="glass hero"><b>Пока нет оценок</b><p>Добавь их в «Оценках» и нажми «Сохранить»</p></div>`;
+ return back+`<div class="sum"><div><b>${calc(all)[0]}</b>Общий балл</div><div><b>${all.length}</b>Оценок</div></div><div class="glass">${[5,4,3,2].map(v=>{const c=all.filter(m=>m.v===v).length;return`<div class="st"><span>${v}</span><div class="year"><i style="width:${c/all.length*100}%"></i></div><span>${c}</span></div>`}).join("")}</div>`+names.sort((x,y)=>avgOf(marks[y])-avgOf(marks[x])).map(n=>{const[a,p]=calc(marks[n]);return`<div class="glass"><div class="head"><span>${esc(n)}</span><span>${a} → ${p}</span></div><div class="year"><i style="width:${avgOf(marks[n])*20}%"></i></div></div>`}).join("")}
 document.addEventListener("change",e=>{if(e.target.id==="subj"){subj=e.target.value;draw()}});
 let menu=false;
 function side(){const acc=tab===9&&!only;if(!acc)menu=false;$("burger").hidden=!acc;$("shade").hidden=!menu;$("side").className=menu?"open":"";
- $("side").innerHTML=`<div class="head"><h2>Меню</h2><button class="x" data-a="closemenu" aria-label="Закрыть">✕</button></div>${user?`<div class="row acts"><button data-a="edit">Изменить</button><button data-a="out">Выйти</button></div>`:""}<h3>Настройки</h3>${settings()}`}
+ $("side").innerHTML=`<div class="head"><h2>Меню</h2><button class="x" data-a="closemenu" aria-label="Закрыть">✕</button></div>${user?`<p class="who">${esc(user.fn)} ${esc(user.ln[0]||"")}.</p>`:""}<div class="row"><button class="big" data-tab="11">Загрузить расписание</button></div>${user?`<div class="row acts"><button data-a="edit">Изменить</button><button data-a="out">Выйти</button></div>`:""}<h3>Настройки</h3>${settings()}`}
 let eday=1,ocrMsg="";
 const SUBJ=[[/разгов|ров/,"Разговор о важном"],[/рмг|горизонт/,"Рмг2с"],[/рус/,"Русский язык"],[/лит/,"Литература"],[/геом/,"Геометрия"],[/алг/,"Алгебра"],[/мат/,"Математика"],[/англ/,"Английский язык"],[/физик/,"Физика"],[/физ/,"Физкультура"],[/гео/,"География"],[/общ/,"Обществознание"],[/ист/,"История"],[/био/,"Биология"],[/изо/,"ИЗО"],[/муз/,"Музыка"],[/окруж/,"Окружающий мир"],[/техно/,"Технология"],[/труд/,"Труд"],[/инф/,"Информатика"],[/хим/,"Химия"]];
 const saveSched=()=>{try{localStorage.sched=JSON.stringify({D,T})}catch(e){}};
@@ -421,12 +439,12 @@ async function readPhoto(file){try{say("Читаю фото…");
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="photo"&&t.files[0])return readPhoto(t.files[0]);const{n,f,t:tm}=t.dataset||{};if(!n)return;
  if(tm!==undefined){if(t.value)T[n][tm]=t.value}else{const day=D[eday]=D[eday]||{},l=day[n]||["",""];l[f]=t.value.trim();if(l[0])day[n]=l;else if(f==="0")delete day[n];else day[n]=l}saveSched()});
 document.addEventListener("change",async e=>{if(e.target.id!=="avaf"||!e.target.files[0])return;try{const img=await createImageBitmap(e.target.files[0]),c=document.createElement("canvas"),m=Math.min(img.width,img.height);c.width=c.height=256;c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);ava=c.toDataURL("image/jpeg",.85);localStorage.ava=ava}catch(x){}draw()});
-function profile(){if(only)return account()+`<button class="link" data-a="back">Назад</button>`;return account()+`<div class="row"><button class="big" data-tab="11">Загрузить расписание</button></div>`+"<h3>Учёба и каникулы</h3>"+rest()}
-const V=[["Сегодня","today",home],["Уроки","cal",week],["Отдых","sun",fungames],["Ещё","more",more],["Портфель","club",bag],["Звонки","bell",bells],["Игра","way",game],["Досуг","sun",fun],["Настройки","gear",settings],["Аккаунт","user",profile],["Оценки","user",gradesView],["Расписание","cal",editor]];
+function profile(){if(only)return account()+`<button class="link" data-a="back">Назад</button>`;return account()+`<div class="row two"><button class="big" data-tab="10">Посмотреть оценки</button><button class="big" data-tab="12">Статистика</button></div>`+"<h3>Учёба и каникулы</h3>"+rest()}
+const V=[["Сегодня","today",home],["Уроки","cal",week],["Отдых","sun",fungames],["Ещё","more",more],["Портфель","club",bag],["Звонки","bell",bells],["Игра","way",game],["Досуг","sun",fun],["Настройки","gear",settings],["Аккаунт","user",profile],["Оценки","user",gradesView],["Расписание","cal",editor],["Статистика","user",statsView]];
 function draw(){
  $("title").textContent=V[tab][0];$("date").textContent=names[new Date().getDay()]+", "+fmt(new Date());
- document.body.className=only?"only":"";const v=$("view"),key=tab+"-"+pick;v.className="";v.innerHTML=V[tab][2]();if(key!==shown){shown=key;void v.offsetWidth;v.className="in"}
- const sx=$("nav").scrollLeft;$("nav").innerHTML=V.map((v,i)=>[3,6,7,8,10,11].includes(i)?"":`<button data-tab="${i}" aria-pressed="${i===tab}">${ic(v[1])}<br>${v[0]}</button>`).join("");$("nav").scrollLeft=sx;animateMove();side()}
+ document.body.className=only?"only":"";const v=$("view"),key=tab+"-"+pick+"-"+gs;v.className="";v.innerHTML=V[tab][2]();if(key!==shown){shown=key;void v.offsetWidth;v.className="in"}
+ const sx=$("nav").scrollLeft;$("nav").innerHTML=V.map((v,i)=>[3,6,7,8,10,11,12].includes(i)?"":`<button data-tab="${i}" aria-pressed="${i===tab}">${ic(v[1])}<br>${v[0]}</button>`).join("");$("nav").scrollLeft=sx;animateMove();side()}
 const save=()=>{try{localStorage.g=g;localStorage.s=s;localStorage.packed=JSON.stringify(packed);localStorage.clubs=JSON.stringify(clubs)}catch(e){}};
 document.onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=b.dataset;
  if(extra(b))return;
