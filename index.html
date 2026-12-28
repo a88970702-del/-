@@ -225,10 +225,22 @@ html{min-height:100%;background:#fff}[data-theme=dark]{background:#000}body{min-
 .board{border:5px solid #1d6fe0;border-radius:16px;box-shadow:0 10px 28px #1d6fe055}.board span{width:auto}.board .wp{color:#fff;text-shadow:0 0 2px #222,0 0 2px #222,1px 3px 4px #0006}.board .bp{color:#39383b;text-shadow:0 1px 0 #fff6,1px 3px 4px #0005}
 #view .hero>b{display:block;font-size:20px;padding:18px 6px}
 .shot{display:block;margin:4px auto;padding:11px;border-radius:14px;background:linear-gradient(#5aaaff,#1d6fe0);color:#fff;font-weight:700;cursor:pointer}#gst{display:block}
-:root:not([data-theme=dark]) .sh-hol{--ink:#17407e;--mut:#3b5f94;color:#17407e}:root:not([data-theme=dark]) .sh-hol .item>.i+div{color:#17407e;border-color:#17407e}.sh-hol .i{filter:brightness(.65)}
-:root:not([data-theme=dark]) .sh-stat{--ink:#2b86d9;--mut:#4d9be0;color:#2b86d9}:root:not([data-theme=dark]) .sh-stat .item>.i+div{color:#2b86d9;border-color:#2b86d9}.sh-stat .i{filter:brightness(1.3)}
+
+:root:not([data-theme=dark]) .sh-stat{--ink:#1d5cbc;--mut:#3a70c2;color:#1d5cbc}:root:not([data-theme=dark]) .sh-stat .item>.i+div{color:#1d5cbc;border-color:#1d5cbc}.sh-stat .i{filter:brightness(.88)}
 :root:not([data-theme=dark]) #view[data-t="4"]{--ink:#25589f;color:#25589f}:root:not([data-theme=dark]) #view[data-t="4"] .check{color:#25589f}
-[data-theme=dark] :is(.sh-hol,.sh-stat) img.i{filter:brightness(0) invert(1)}[data-theme=dark] :is(.sh-hol,.sh-stat) svg.i{filter:none}
+[data-theme=dark] :is(.sh-hol,.sh-stat) img.i{filter:brightness(0) invert(1)}[data-theme=dark] .sh-stat svg.i{filter:none}
+nav,[data-theme=dark] nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:456px;margin:auto;border-radius:36px;padding:6px;border:1px solid #d6e8ff;box-shadow:0 10px 30px #1d6fe033;touch-action:none;user-select:none;-webkit-user-select:none}
+nav::before{content:"";position:absolute;top:6px;bottom:6px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:28px;background:#1d6fe024;transition:transform .35s cubic-bezier(.3,1.3,.5,1),width .2s}nav.drag::before{transition:transform .08s;background:#1d6fe040}
+nav button,[data-theme=dark] nav button,nav button[aria-pressed=true],[data-theme=dark] nav button[aria-pressed=true]{background:transparent;position:relative;box-shadow:none}[data-theme=dark] nav{border-color:#2a2a2e}[data-theme=dark] nav::before{background:#ffffff26}
+.pad{margin-top:calc(2vh + 34px)}
+.sh-hol .i.snow,[data-theme=dark] .sh-hol .i.snow{stroke:#2e9be6;filter:none}.sh-hol .i.snow circle{fill:#cdeaff!important}
+.sh-hol .i.flower,[data-theme=dark] .sh-hol .i.flower{stroke:#e0559a;filter:none}.sh-hol .i.flower .a{fill:#ffc4de}.sh-hol .i.flower .b{fill:#ffd54a}
+.sh-hol .i.sun,[data-theme=dark] .sh-hol .i.sun{stroke:#f2a400;filter:none}.sh-hol .i.sun .a{fill:#ffd93d}
+.grid button,.grid button.flip,.grid button.ok,[data-theme=dark] .grid button,[data-theme=dark] .grid button.ok{background:none;box-shadow:none;padding:0;border:0;perspective:600px;animation:none}
+.card3{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1)}.flip .card3{transform:rotateY(180deg)}
+.card3>i{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;font-style:normal;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(145deg,#5aaaff,#1d6fe0);color:#fff}
+.card3>i+i{background:#fff;box-shadow:inset 0 0 0 2px #8cc4ff;transform:rotateY(180deg)}.ok .card3>i+i{background:#cfe5ff}.grid button .card3 .i{filter:none}
+.grid.deal button{animation:up .5s var(--d) both}
 </style></head><body>
 <div class="blob" style="width:220px;height:220px;background:#7cc4ff;top:-40px;left:-60px"></div><div class="blob" style="width:260px;height:260px;background:#b9d4ff;bottom:60px;right:-90px"></div>
 <main><div class="brand">Мой дневник</div><h1><span id="title"></span><small id="date"></small></h1><div id="view"></div></main><div id="welcome"><h2>Мой дневник</h2><button data-a="start">Войти или зарегистрироваться</button><button data-a="later">Позже</button></div><button id="burger" data-a="menu" aria-label="Меню" hidden>☰</button><div id="shade" hidden></div><aside id="side" aria-label="Меню"></aside><div id="lock" hidden></div><div id="hello" role="status"></div><nav id="nav"></nav>
@@ -339,7 +351,7 @@ document.documentElement.dataset.theme=theme;
 const btn=(a,t,on)=>`<div class="row"><button data-a="${a}" aria-pressed="${!!on}">${t}</button></div>`;
 function more(){return`<div class="tiles">${[[4,"club"],[5,"bell"],[6,"way"],[7,"sun"],[8,"gear"],[9,"user"]].map(([i,n])=>`<button class="glass menu" data-tab="${i}">${ic(n)}<br>${V[i][0]}</button>`).join("")}</div>`}
 function deal(){cards=["math","rus","geo","mus","bio","art"].flatMap(x=>[x,x]).sort(()=>Math.random()-.5);open=[];found=[];moves=0}
-function game(){if(!cards.length)deal();return`<p>Найди пары. Ходов: ${moves}${found.length===12?". Победа!":""}</p><div class="grid ${moves||open.length?"":"deal"}">${cards.map((c,i)=>`<button class="glass ${found.includes(i)?"ok":open.includes(i)?"flip":""}" style="--d:${i*40}ms" data-c="${i}" aria-label="Карточка ${i+1}">${open.includes(i)||found.includes(i)?ic(c):"?"}</button>`).join("")}</div>${btn("deal","Новая игра")}`}
+function game(){if(!cards.length)deal();return`<p id="mv">Найди пары. Ходов: ${moves}${found.length===12?". Победа!":""}</p><div class="grid ${moves||open.length?"":"deal"}">${cards.map((c,i)=>`<button class="glass ${found.includes(i)?"ok":open.includes(i)?"flip":""}" style="--d:${i*40}ms" data-c="${i}" aria-label="Карточка ${i+1}"><span class="card3"><i>?</i><i>${ic(c)}</i></span></button>`).join("")}</div>${btn("deal","Новая игра")}`}
 const IDEAS="Почитай 15 минут;Начни новую книгу;Придумай свой рассказ;Напиши стихотворение;Нарисуй комикс;Нарисуй свой самолёт мечты;Нарисуй вид из окна;Придумай логотип;Раскрась картинку;Слепи фигурку из пластилина;Сложи оригами-журавлика;Сделай бумажный самолётик и проверь дальность;Сделай открытку другу;Собери коллаж из журналов;Сделай закладку для книги;Нарисуй карту выдуманной страны;Придумай супергероя;Сделай зарядку;Потанцуй под любимую песню;Попрыгай на скакалке;Сделай 10 приседаний;Погуляй на свежем воздухе;Покатайся на велосипеде;Поиграй в мяч;Слепи снеговика;Покатайся на санках;Сходи на каток со взрослыми;Научись жонглировать;Сделай растяжку;Помоги приготовить ужин;Помой посуду;Разбери рабочий стол;Наведи порядок в шкафу;Полей цветы;Покорми питомца;Заправь кровать;Протри пыль;Помоги накрыть на стол;Разбери портфель;Отдай ненужные игрушки;Испеки печенье со взрослыми;Сделай бутерброды для семьи;Приготовь фруктовый салат;Сыграй в шахматы;Побей рекорд в 2048;Найди пары в игре;Реши кроссворд;Реши судоку;Собери пазл;Собери конструктор;Придумай загадку;Сыграй в города;Сыграй в морской бой;Сыграй в крестики-нолики;Устрой викторину для семьи;Выучи 5 английских слов;Выучи скороговорку;Выучи столицы пяти стран;Найди на карте новый город;Узнай факт о космосе;Узнай, как летают самолёты;Посмотри познавательный фильм;Повтори таблицу умножения;Научись завязывать новый узел;Выучи фокус с картами;Напиши 10 слов без ошибок на скорость;Узнай историю своего города;Вырасти лук на подоконнике;Проведи опыт с содой со взрослыми;Понаблюдай за птицами;Сделай кормушку для птиц;Посчитай звёзды вечером;Позвони бабушке или дедушке;Обними родных;Позови друзей гулять;Напиши письмо себе в будущее;Расспроси родителей об их детстве;Нарисуй семейное дерево;Сыграй с семьёй в настольную игру;Скажи кому-то комплимент;Помоги младшим;Придумай семейную традицию;Сними короткий ролик;Сфотографируй 5 красивых вещей;Придумай танец;Спой любимую песню;Сыграй на чём-нибудь;Устрой кукольный театр;Построй домик из подушек;Составь список желаний;Запиши, что хорошего было сегодня;Составь план на каникулы;Придумай игру и правила;Сделай гирлянду из бумаги;Вырежи снежинки;Укрась свою комнату;Подготовь подарок своими руками;Отдохни без телефона 30 минут;Просто полежи и послушай музыку;Ложись спать пораньше".split(";");
 const NY="Наряди ёлку;Укрась комнату гирляндами;Вырежи снежинки на окна;Сделай ёлочную игрушку;Подпиши новогодние открытки;Упакуй подарки для семьи;Напиши письмо Деду Морозу;Испеки имбирное печенье со взрослыми;Помоги приготовить праздничный стол;Посмотри новогодний фильм с семьёй;Слепи снеговика;Сделай бумажную гирлянду;Нарисуй новогодний плакат;Выучи новогоднюю песню;Придумай конкурсы на праздник;Свари какао со взрослыми;Покатайся на коньках;Загадай желание и запиши цели на 2027 год".split(";");
 const winter=()=>{const k=iso(new Date());return k>="2026-12-20"&&k<="2027-01-10"};
@@ -367,8 +379,11 @@ function extra(b){
  if(x.pick){if(x.pick==="city"&&!REG[draft.reg]){draft.reg=Object.keys(REG).find(r=>REG[r].includes(x.v));$("reg").value=draft.reg;$("sr").innerHTML=""}draft[x.pick]=x.v;$(x.pick).value=x.v;$(x.pick==="reg"?"sr":"sc2").innerHTML="";if(x.pick==="reg"){draft.city="";$("city").value="";suggest("city")}return true}
  if(x.a==="start"||x.a==="later"){$("welcome").classList.add("gone");if(x.a==="start"){tab=9;only=true;draw()}return true}
  if(x.a==="back"){only=false;tab=0;$("welcome").classList.remove("gone");draw();return true}
- if(x.c){const i=+x.c;if(open.length>1||open.includes(i)||found.includes(i))return true;open.push(i);
-  if(open.length===2){moves++;if(cards[open[0]]===cards[open[1]]){found.push(...open);open=[]}else setTimeout(()=>{open=[];if(tab===2)draw()},800)}draw();return true}
+ if(x.c){const i=+x.c;if(open.length>1||open.includes(i)||found.includes(i))return true;open.push(i);b.classList.add("flip");
+  if(open.length===2){moves++;const two=open.map(j=>document.querySelector(`[data-c="${j}"]`)),deck=cards;
+   if(cards[open[0]]===cards[open[1]]){found.push(...open);open=[];setTimeout(()=>two.forEach(e=>e?.classList.add("ok")),450)}
+   else setTimeout(()=>{if(deck!==cards)return;two.forEach(e=>e?.classList.remove("flip"));open=[]},1000);
+   const p=$("mv");if(p)p.textContent=`Найди пары. Ходов: ${moves}${found.length===12?". Победа!":""}`}return true}
  if(x.themeSet){theme=x.themeSet;document.documentElement.dataset.theme=theme;try{localStorage.theme=theme}catch(e){}draw();return true}
  if(x.sub){sub=+x.sub;draw();return true}
  if(x.mv){slide(x.mv);return true}
@@ -566,12 +581,20 @@ async function readMarks(file){const subject=gs,say=t=>{gmsg=t;const e=$("gst");
   if(tab===10)draw()
  }catch(e){say("Не получилось прочитать фото. Нужен интернет.")}}
 document.addEventListener("change",e=>{if(e.target.id==="gphoto"&&e.target.files[0])readMarks(e.target.files[0])});
+function pill(el){const n=$("nav");if(!n.querySelector)return;el=el||n.querySelector('[aria-pressed="true"]')||n.querySelector('[data-tab="9"]');if(!el||!el.offsetWidth)return;n.style.setProperty("--x",el.offsetLeft+"px");n.style.setProperty("--w",el.offsetWidth+"px")}
+{const n=$("nav");let down=false,moved=false,x0=0,on=null,eat=false;
+ const near=x=>[...n.querySelectorAll("button")].reduce((a,b)=>{const d=e=>{const r=e.getBoundingClientRect();return Math.abs(r.left+r.width/2-x)};return !a||d(b)<d(a)?b:a},null);
+ n.addEventListener?.("pointerdown",e=>{down=true;moved=false;x0=e.clientX});
+ n.addEventListener?.("pointermove",e=>{if(!down||!moved&&Math.abs(e.clientX-x0)<8)return;if(!moved){moved=true;n.setPointerCapture(e.pointerId);n.classList.add("drag")}on=near(e.clientX);pill(on)});
+ const end=e=>{if(!down)return;down=false;n.classList?.remove("drag");if(!moved)return;eat=true;setTimeout(()=>eat=false,80);if(e.type==="pointercancel")return pill();tab=+on.dataset.tab;if(tab===1){pick=start=0;stripX=null}draw()};
+ n.addEventListener?.("pointerup",end);n.addEventListener?.("pointercancel",end);
+ n.addEventListener?.("click",e=>{if(eat){e.stopPropagation();e.preventDefault()}},true)}
 function profile(){if(only)return account()+`<button class="link" data-a="back">Назад</button>`;return account()+`<div class="row two"><button class="big" data-tab="10">Посмотреть оценки</button><button class="big" data-tab="12">Статистика</button></div>`+"<h3>Учёба и каникулы</h3>"+'<div class="sh-hol">'+rest()+"</div>"}
 const V=[["Сегодня","today",home],["Уроки","cal",week],["Отдых","sun",fungames],["Ещё","more",more],["Портфель","club",bag],["Звонки","bell",bells],["Игра","way",game],["Досуг","sun",fun],["Настройки","gear",settings],["Аккаунт","user",profile],["Оценки","user",gradesView],["Расписание","cal",editor],["Статистика","user",statsView]];
 function draw(){
  $("title").textContent=V[tab][0];$("date").textContent=names[new Date().getDay()]+", "+fmt(new Date());
  document.body.className=only?"only":"";if($("view").dataset)$("view").dataset.t=tab;const v=$("view"),key=tab+"-"+pick+"-"+gs;v.className="";v.innerHTML=V[tab][2]();if(key!==shown){shown=key;void v.offsetWidth;v.className="in"}
- const sx=$("nav").scrollLeft;$("nav").innerHTML=V.map((v,i)=>[3,6,7,8,10,11,12].includes(i)?"":`<button data-tab="${i}" aria-pressed="${i===tab}">${ic(v[1])}<br>${v[0]}</button>`).join("");$("nav").scrollLeft=sx;animateMove();side();strip()}
+ const sx=$("nav").scrollLeft;$("nav").innerHTML=V.map((v,i)=>[3,6,7,8,10,11,12].includes(i)?"":`<button data-tab="${i}" aria-pressed="${i===tab}">${ic(v[1])}<br>${v[0]}</button>`).join("");$("nav").scrollLeft=sx;animateMove();side();strip();pill()}
 const save=()=>{try{localStorage.g=g;localStorage.s=s;localStorage.packed=JSON.stringify(packed);localStorage.clubs=JSON.stringify(clubs)}catch(e){}};
 document.onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=b.dataset;
  if(extra(b))return;
