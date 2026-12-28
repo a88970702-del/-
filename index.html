@@ -248,6 +248,12 @@ nav::before,[data-theme=dark] nav::before{background:linear-gradient(135deg,#fff
 nav.drag::before{scale:1.14 1.2;transition:transform .12s,scale .25s;background:linear-gradient(135deg,#ffffff8c,#9cccff33 45%,#ffffff59)}
 [data-theme=dark] nav::before{background:linear-gradient(135deg,#ffffff40,#ffffff14 45%,#ffffff2e);border-color:#ffffff55}
 nav button{z-index:1}
+.big,.two button,#side .row button,#side .acts button,[data-theme=dark] #side .acts button,.big[data-a],#side .row button[aria-pressed=true],.calbtn,[data-theme=dark] .calbtn{border:0}
+.big:not([aria-pressed=true]),.two button,#side .row button:not([aria-pressed=true]),#side .acts button,.calbtn,.big[data-a],[data-theme=dark] .calbtn{background:#fffffffa}
+nav.drag::before{transition:transform .09s linear,scale .25s,width .2s;will-change:transform}
+#view .hero.off{width:250px;height:250px;margin:14px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+#view .hero.off br{display:none}#view .hero.off>b{padding:2px 14px;font-size:20px;text-align:center}
+#view .hero.off .i{width:52px;height:52px;margin:0 0 -2px;transform:translateY(4px)}
 </style></head><body>
 <div class="blob" style="width:220px;height:220px;background:#7cc4ff;top:-40px;left:-60px"></div><div class="blob" style="width:260px;height:260px;background:#b9d4ff;bottom:60px;right:-90px"></div>
 <main><div class="brand">Мой дневник</div><h1><span id="title"></span><small id="date"></small></h1><div id="view"></div></main><div id="welcome"><h2>Мой дневник</h2><button data-a="start">Войти или зарегистрироваться</button><button data-a="later">Позже</button></div><button id="burger" data-a="menu" aria-label="Меню" hidden>☰</button><div id="shade" hidden></div><aside id="side" aria-label="Меню"></aside><div id="lock" hidden></div><div id="hello" role="status"></div><nav id="nav"></nav>
@@ -335,7 +341,7 @@ function week(){
  const d=sel,list=of(d),from=date(start||iso(now));
  const days=Array.from({length:41},(_,k)=>{const x=new Date(from);x.setDate(x.getDate()+k-20);const o=hi(offday(x));
   return`<button data-d="${iso(x)}" class="day ${iso(x)===iso(now)?"td":""}" aria-pressed="${iso(x)===iso(d)}"><b>${x.getDate()}</b><small>${DN[(x.getDay()+6)%7]}</small>${o?ic(o):""}</button>`}).join("");
- return`<button class="glass calbtn" data-a="cal" aria-label="Календарь"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28a5 5 0 0 1 5 5v18L31 43H10a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"/><path d="M5 18h38M15 4v8M33 4v8"/><path class="c" d="M43 31H35a4 4 0 0 0-4 4v8z"/></svg></button><div class="row strip">${days}</div><p>${fmt(d)}</p>`+(list.length?list.map((x,i)=>item(IC[x.name],`${i+1}. ${x.name}`,`${x.a}–${x.b}, ${x.tr?"тренировка":"каб. "+x.room}`,at(d,x.a)<=now&&now<at(d,x.b)?"now":"")).join(""):`<div class="glass hero">${hi(offday(d))?ic(hi(offday(d)))+"<br><b>"+offday(d)+"</b>":"<b>"+offday(d)+"</b>"}</div>`)}
+ return`<button class="glass calbtn" data-a="cal" aria-label="Календарь"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28a5 5 0 0 1 5 5v18L31 43H10a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"/><path d="M5 18h38M15 4v8M33 4v8"/><path class="c" d="M43 31H35a4 4 0 0 0-4 4v8z"/></svg></button><div class="row strip">${days}</div><p>${fmt(d)}</p>`+(list.length?list.map((x,i)=>item(IC[x.name],`${i+1}. ${x.name}`,`${x.a}–${x.b}, ${x.tr?"тренировка":"каб. "+x.room}`,at(d,x.a)<=now&&now<at(d,x.b)?"now":"")).join(""):`<div class="glass hero off">${hi(offday(d))?ic(hi(offday(d)))+"<br><b>"+offday(d)+"</b>":"<b>"+offday(d)+"</b>"}</div>`)}
 function bag(){
  const d=new Date(),now=new Date();let list=of(d);
  if(!list.length||at(d,list.at(-1).b)<=now)for(let k=0;k<120;k++){d.setDate(d.getDate()+1);list=of(d);if(list.length)break}
@@ -611,7 +617,7 @@ function pill(el){const n=$("nav");if(!n.querySelector)return;el=el||n.querySele
 {const n=$("nav");let down=false,moved=false,x0=0,on=null,eat=false;
  const near=x=>[...n.querySelectorAll("button")].reduce((a,b)=>{const d=e=>{const r=e.getBoundingClientRect();return Math.abs(r.left+r.width/2-x)};return !a||d(b)<d(a)?b:a},null);
  n.addEventListener?.("pointerdown",e=>{down=true;moved=false;x0=e.clientX});
- n.addEventListener?.("pointermove",e=>{if(!down||!moved&&Math.abs(e.clientX-x0)<8)return;if(!moved){moved=true;n.setPointerCapture(e.pointerId);n.classList.add("drag")}on=near(e.clientX);pill(on)});
+ n.addEventListener?.("pointermove",e=>{if(!down||!moved&&Math.abs(e.clientX-x0)<8)return;if(!moved){moved=true;n.setPointerCapture(e.pointerId);n.classList.add("drag")}on=near(e.clientX);const r=n.getBoundingClientRect(),w=on.offsetWidth;n.style.setProperty("--w",w+"px");n.style.setProperty("--x",Math.max(4,Math.min(r.width-w-4,e.clientX-r.left-w/2))+"px")});
  const end=e=>{if(!down)return;down=false;n.classList?.remove("drag");if(!moved)return;eat=true;setTimeout(()=>eat=false,80);if(e.type==="pointercancel")return pill();tab=+on.dataset.tab;if(tab===1){pick=start=0;stripX=null}draw()};
  n.addEventListener?.("pointerup",end);n.addEventListener?.("pointercancel",end);
  n.addEventListener?.("click",e=>{if(eat){e.stopPropagation();e.preventDefault()}},true)}
