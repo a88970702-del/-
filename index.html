@@ -254,6 +254,14 @@ nav.drag::before{transition:transform .09s linear,scale .25s,width .2s;will-chan
 #view .hero.off{width:250px;height:250px;margin:14px auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
 #view .hero.off br{display:none}#view .hero.off>b{padding:2px 14px;font-size:20px;text-align:center}
 #view .hero.off .i{width:52px;height:52px;margin:0 0 -2px;transform:translateY(4px)}
+.over{position:absolute;inset:0;width:100%;height:100%;opacity:0}.shot{position:relative}
+nav,[data-theme=dark] nav{backdrop-filter:none;-webkit-backdrop-filter:none}nav{background:#fffffff5}nav::before{will-change:transform}nav.drag::before,[data-theme=dark] nav.drag::before{transition:scale .2s;backdrop-filter:none;-webkit-backdrop-filter:none}
+#view .hero.off{width:280px;height:280px;background:#ffffff33;border:1px solid #1d6fe00d;box-shadow:0 0 30px #1d6fe00a;backdrop-filter:none;-webkit-backdrop-filter:none}#view .hero.off>b{white-space:nowrap;font-size:19px;padding:2px 0}
+.gr .row{justify-content:center;flex-wrap:wrap;gap:8px}.gr .row button,.gr .shot,.gr .save{flex:0 0 auto;width:auto;border:0;border-radius:30px;padding:9px 16px;font-size:14px}.gr .shot{display:table;margin:6px auto}
+button:not(.pad button):not(nav button):not(.board button):not(.grid button):not(.mon button),.gr .shot{opacity:.95;box-shadow:0 8px 18px #1d6fe040,inset 0 1px 2px #fff8}
+.gr .row button,.gr .save,.shot,.calbtn,.big,.day{animation:levi 3.5s ease-in-out infinite}@keyframes levi{50%{translate:0 -3px}}
+.strip .day{animation:none!important}.card3>i{opacity:.95}
+.ring div{padding:26px}.ring small{font-size:12px}
 </style></head><body>
 <div class="blob" style="width:220px;height:220px;background:#7cc4ff;top:-40px;left:-60px"></div><div class="blob" style="width:260px;height:260px;background:#b9d4ff;bottom:60px;right:-90px"></div>
 <main><div class="brand">Мой дневник</div><h1><span id="title"></span><small id="date"></small></h1><div id="view"></div></main><div id="welcome"><h2>Мой дневник</h2><button data-a="start">Войти или зарегистрироваться</button><button data-a="later">Позже</button></div><button id="burger" data-a="menu" aria-label="Меню" hidden>☰</button><div id="shade" hidden></div><aside id="side" aria-label="Меню"></aside><div id="lock" hidden></div><div id="hello" role="status"></div><nav id="nav"></nav>
@@ -327,7 +335,8 @@ function home(){
   const label=on?l.name:m<=3?"Подготовься к "+(l.tr?"тренировке":"уроку"):brk?"Перемена":m<=20?"Пора выходить "+(l.tr?"на тренировку":"в школу"):"Свободное время";
   if(!on&&!brk){rf=pv?at(now,pv.b):at(now,"00:00");part=(now-rf)/(to-rf)}
   
-  center=`${label==="Свободное время"?ic("free"):ic(IC[l.name])}<span>${label}</span><b ${far?"":'id="left"'}>${far?"до "+l.a:clock(to-now)}</b><small>${on?l.a+"–"+l.b:brk?"длится "+mins(pv.b,l.a)+" мин":""}</small><small class="nx">${after?"Далее: "+after.name+" в "+after.a:"Последний урок"}</small>`;
+  const what=l.tr?"тренировки":`урока «${l.name}»`;
+  center=`${label==="Свободное время"?ic("free"):ic(IC[l.name])}<span>${label}</span><small>${on?"До конца осталось:":"Осталось:"}</small><b id="left">${clock(to-now)}</b><small class="nx">${on?(after?"Следующий урок: "+after.name+" в "+after.a:"Последний урок"):"до "+what}</small>`;
   if(!on)under=item(IC[l.name],"Далее: "+l.name,`${l.a}${l.tr?"":", кабинет "+l.room}`);
   else under=nx?item(IC[nx.name],"Далее: "+nx.name,`${nx.a}${nx.tr?"":", кабинет "+nx.room}<br>Перемена ${mins(l.b,nx.a)} мин`):item("sun","Это последний урок","Потом домой")}
  else{rt=null;const off=offday(now);center=`<b>${off||"Уроки закончились"}</b>`;list=[];
@@ -341,7 +350,7 @@ function week(){
  const d=sel,list=of(d),from=date(start||iso(now));
  const days=Array.from({length:41},(_,k)=>{const x=new Date(from);x.setDate(x.getDate()+k-20);const o=hi(offday(x));
   return`<button data-d="${iso(x)}" class="day ${iso(x)===iso(now)?"td":""}" aria-pressed="${iso(x)===iso(d)}"><b>${x.getDate()}</b><small>${DN[(x.getDay()+6)%7]}</small>${o?ic(o):""}</button>`}).join("");
- return`<button class="glass calbtn" data-a="cal" aria-label="Календарь"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28a5 5 0 0 1 5 5v18L31 43H10a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"/><path d="M5 18h38M15 4v8M33 4v8"/><path class="c" d="M43 31H35a4 4 0 0 0-4 4v8z"/></svg></button><div class="row strip">${days}</div><p>${fmt(d)}</p>`+(list.length?list.map((x,i)=>item(IC[x.name],`${i+1}. ${x.name}`,`${x.a}–${x.b}, ${x.tr?"тренировка":"каб. "+x.room}`,at(d,x.a)<=now&&now<at(d,x.b)?"now":"")).join(""):`<div class="glass hero off">${hi(offday(d))?ic(hi(offday(d)))+"<br><b>"+offday(d)+"</b>":"<b>"+offday(d)+"</b>"}</div>`)}
+ return`<button class="glass calbtn" data-a="cal" aria-label="Календарь"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28a5 5 0 0 1 5 5v18L31 43H10a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"/><path d="M5 18h38M15 4v8M33 4v8"/><path class="c" d="M43 31H35a4 4 0 0 0-4 4v8z"/></svg></button><div class="row strip">${days}</div><p>${fmt(d)}</p>`+(list.length?list.map((x,i)=>item(IC[x.name],`${i+1}. ${x.name}`,`${x.a}–${x.b}, ${x.tr?"тренировка":"каб. "+x.room}`,at(d,x.a)<=now&&now<at(d,x.b)?"now":"")).join(""):`<div class="glass hero off">${hi(offday(d))?ic(hi(offday(d)))+"<br><b>"+offday(d)+"</b>":"<b>"+offday(d)+"</b><small>Событий нет</small>"}</div>`)}
 function bag(){
  const d=new Date(),now=new Date();let list=of(d);
  if(!list.length||at(d,list.at(-1).b)<=now)for(let k=0;k<120;k++){d.setDate(d.getDate()+1);list=of(d);if(list.length)break}
@@ -509,7 +518,7 @@ function gradesView(){if(!gs)return`<button class="back" data-tab="9" aria-label
 <div class="row">${Object.entries(TYPES).filter(([t])=>t!=="d"||dict).map(([t,v])=>`<button data-gt="${t}" aria-pressed="${gtype===t}">${v[0]}</button>`).join("")}</div>
 <div class="row">${[1,1.5,2,3].map(k=>`<button data-gk="${k}" aria-pressed="${gk===k}">×${String(k).replace(".",",")}</button>`).join("")}</div>
 ${gtype==="d"?`<small>${half?"Диктант: "+half+"/… введи вторую оценку":"За диктант две оценки, например 3/4"}</small>`:""}
-<label class="shot">Выбрать фото оценок<input type="file" id="gphoto" accept="image/*" hidden></label><small id="gst" role="status">${gmsg}</small>
+<label class="shot">Выбрать фото оценок<input type="file" id="gphoto" class="over" accept="image/*"></label><small id="gst" role="status">${gmsg}</small>
 <div class="keys">${[2,3,4,5].map(n=>`<button data-mark="${n}">${n}</button>`).join("")}<button data-mark="back" aria-label="Стереть">←</button><button data-mark="clear">Очистить</button></div><button class="save" data-a="gsave">Сохранить</button></div>`}
 function statsView(){const names=Object.keys(marks).filter(k=>k!=="Все"&&marks[k].length),all=names.flatMap(n=>marks[n]);
  const top='<button class="back" data-tab="9" aria-label="Назад">←</button>';if(!all.length)return top+`<div class="glass hero"><b>Пока нет оценок</b><p>Добавь их в «Оценках» и нажми «Сохранить»</p></div>`;
@@ -584,41 +593,37 @@ const keep=()=>{try{localStorage.fails=tries;localStorage.until=until}catch(e){}
 setInterval(()=>{if(lmode!=="unlock"&&lmode!=="off"||!until)return;if(Date.now()>=until){until=0;keep();paintLock("Можно попробовать ещё раз")}else paintLock()},1000);
 let gmsg="";
 function squares(px,W,H){let best=[];for(let x=Math.round(W*.08);x<W*.11;x++){const out=[];let run=0;for(let y=0;y<=H;y++){const i=(y*W+x)*4,r=px[i],b=px[i+2];if(y<H&&b>190&&b-r>25){run++}else{if(run>W*.03&&run<W*.12)out.push([x,y-run/2]);run=0}}if(out.length>best.length)best=out}return best}
-function crop(c,x,y,w,h,invert){const o=document.createElement("canvas");o.width=w*3+60;o.height=h*3+60;const g2=o.getContext("2d");g2.fillStyle="#fff";g2.fillRect(0,0,o.width,o.height);g2.drawImage(c,x,y,w,h,30,30,w*3,h*3);
- const d=g2.getImageData(0,0,o.width,o.height),p=d.data;
- for(let row=0;row<o.height;row++){const s=row*o.width*4;let a=-1,z=-1;if(invert)for(let q=0;q<o.width;q++)if(p[s+q*4+2]>150&&p[s+q*4]<80){if(a<0)a=q;z=q}
-  for(let q=0;q<o.width;q++){const n=s+q*4,ink=invert?a>=0&&q>a&&q<z&&p[n]>170&&p[n+1]>170:p[n]<120&&p[n+2]<150;p[n]=p[n+1]=p[n+2]=ink?0:255}}
- g2.putImageData(d,0,0);return o}
-async function readJournal(file,w,say){const img=await createImageBitmap(file),c=document.createElement("canvas");c.width=1179;c.height=Math.round(img.height*1179/img.width);const g2=c.getContext("2d");g2.drawImage(img,0,0,c.width,c.height);
- const px=g2.getImageData(0,0,c.width,c.height).data,found=[];let bad=0;
- for(const[x,y]of squares(px,c.width,c.height)){say(`Читаю оценку ${found.length+1}…`);
-  await w.setParameters({tessedit_pageseg_mode:"10",tessedit_char_whitelist:"2345"});
-  const v=+((await w.recognize(crop(c,x+30,y-35,70,70))).data.text.match(/[2-5]/)||[0])[0];if(!v){bad++;continue}
-  const bx=Math.round(x+72),by=Math.round(y+28),bw=70,bh=46;let blue=0;for(let j=by;j<by+bh;j++)for(let i=bx;i<bx+bw;i++){const q=(j*c.width+i)*4;if(px[q+2]>150&&px[q]<80)blue++}
-  let k=1;if(blue>bw*bh*.3){await w.setParameters({tessedit_pageseg_mode:"7",tessedit_char_whitelist:"12345,."});const t=(await w.recognize(crop(c,bx,by,bw,bh,true))).data.text.replace(",",".").trim();k=+t;if(t==="15")k=1.5;if(![1.5,2,2.5,3,4,5].includes(k)){k=1;bad++}}
+function parts(m,w,h){const seen=new Uint8Array(w*h),out=[];for(let s=0;s<w*h;s++){if(!m[s]||seen[s])continue;const q=[s],px=[];seen[s]=1;let x0=w,x1=0,y0=h,y1=0;
+  while(q.length){const i=q.pop(),x=i%w,y=i/w|0;px.push(i);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);for(const j of[x>0?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<w*h&&m[j]&&!seen[j]){seen[j]=1;q.push(j)}}
+  if(x0>0&&y0>0&&x1<w-1&&y1<h-1&&px.length>8)out.push({px,x0,x1,y0,y1,w})}return out.sort((a,b)=>a.x0-b.x0)}
+function grid(p){const g=new Float32Array(384),n=new Float32Array(384),W=p.x1-p.x0+1,H=p.y1-p.y0+1,set=new Set(p.px);for(let y=p.y0;y<=p.y1;y++)for(let x=p.x0;x<=p.x1;x++){const k=(((y-p.y0)*24/H)|0)*16+(((x-p.x0)*16/W)|0);n[k]++;if(set.has(y*p.w+x))g[k]++}return{g:g.map((v,i)=>n[i]?v/n[i]:0),r:W/H}}
+let TPL;function templates(){if(TPL)return TPL;TPL=[];const c=document.createElement("canvas");c.width=c.height=120;const x=c.getContext("2d");for(const wt of[600,700,900])for(const d of"12345"){x.fillStyle="#fff";x.fillRect(0,0,120,120);x.fillStyle="#000";x.font=`${wt} 80px -apple-system,system-ui,sans-serif`;x.fillText(d,30,90);const data=x.getImageData(0,0,120,120).data,m=new Uint8Array(14400);for(let i=0;i<14400;i++)m[i]=data[i*4]<128;const p=parts(m,120,120).sort((a,b)=>b.px.length-a.px.length)[0];if(p)TPL.push({d:+d,...grid(p)})}return TPL}
+function digit(p,allow){const a=grid(p);let best=0,score=1e9;for(const t of templates()){if(!allow.includes(t.d))continue;let s=Math.abs(a.r-t.r)*60;for(let i=0;i<384;i++)s+=Math.abs(a.g[i]-t.g[i]);if(s<score){score=s;best=t.d}}return best}
+async function readJournal(file){const img=await createImageBitmap(file),c=document.createElement("canvas");c.width=1179;c.height=Math.round(img.height*1179/img.width);const g2=c.getContext("2d",{willReadFrequently:true});g2.drawImage(img,0,0,c.width,c.height);
+ const px=g2.getImageData(0,0,c.width,c.height).data,found=[];
+ const mask=(x0,y0,w,h,test)=>{const m=new Uint8Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=((y0+y)*c.width+x0+x)*4;m[y*w+x]=test(px[i],px[i+1],px[i+2])?1:0}return m};
+ for(const[x,y0]of squares(px,c.width,c.height)){const y=Math.round(y0);
+  const big=parts(mask(x+25,y-40,80,80,(r,g,b)=>r<120&&b<150),80,80).sort((a,b)=>b.px.length-a.px.length)[0];if(!big||big.y1-big.y0<25)continue;
+  const v=digit(big,[2,3,4,5]);let k=1;
+  const bx=x+55,by=y+18,bw=100,bh=66,blue=mask(bx,by,bw,bh,(r,g,b)=>b>150&&r<90);
+  if(blue.reduce((s,q)=>s+q,0)>900){const white=parts(mask(bx,by,bw,bh,(r,g,b)=>r>170&&g>170),bw,bh).filter(p=>p.y1-p.y0<36&&p.x1-p.x0<28),tall=white.filter(p=>p.y1-p.y0>=17),comma=white.some(p=>p.y1-p.y0<14&&p.y0>bh*.45);
+   if(tall.length)k=comma&&tall.length>1?digit(tall[0],[1,2])+.5:digit(tall[0],[2,3,4,5])}
   found.push({v,k,t:k>=2?"k":"o"})}
- return{found,bad}}
+ return found}
 async function readMarks(file){const subject=gs,say=t=>{gmsg=t;const e=$("gst");if(e)e.textContent=t};
- try{say("Читаю оценки…");
-  if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
-  const img=await createImageBitmap(file),k=Math.min(3,Math.max(1,1600/img.width)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;
-  const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.4)";x.drawImage(img,0,0,c.width,c.height);
-  const w=await Tesseract.createWorker("eng");const j=await readJournal(file,w,say);
-  if(j.found.length){await w.terminate();marks[subject]=j.found;pend=[];try{localStorage.marks=JSON.stringify(marks)}catch(e){}say(`Загружено оценок: ${j.found.length}, они заменили старые.${j.bad?" Не все цифры прочитались, сверь с журналом.":" Сверь с журналом."}`);if(tab===10&&gs===subject)draw();return}
-  await w.setParameters({tessedit_pageseg_mode:"11",tessedit_char_whitelist:""});const text=(await w.recognize(c)).data.text;await w.terminate();
-  if(gs!==subject)return;
-  const found=text.split(/[\s,;|]+/).filter(t=>/^[2-5](\/[2-5])?$/.test(t)).map(t=>{const[v,v2]=t.split("/").map(Number);return v2?{v,v2,k:1,t:"d"}:{v,k:1,t:"o"}});
-  pend=found;say(found.length?`Нашёл оценок: ${found.length}. Проверь, нажми на лишнюю, чтобы убрать, и сохрани.`:"Не нашёл оценок. Обрежь фото так, чтобы были видны только они.");
-  if(found.length&&(marks[subject]||[]).length)say(`Нашёл оценок: ${found.length}. Они добавятся к старым. Чтобы заменить, сначала нажми «Очистить» и выбери фото снова.`);
-  if(tab===10)draw()
- }catch(e){say("Не получилось прочитать фото. Нужен интернет.")}}
+ try{say("Читаю оценки…");const found=await readJournal(file);
+  if(!found.length)return say("Не нашёл оценок. Нужен скриншот списка из журнала, где слева оценки в квадратах.");
+  marks[subject]=found;pend=[];try{localStorage.marks=JSON.stringify(marks)}catch(e){}say(`Загружено оценок: ${found.length}, они заменили старые. Сверь с журналом.`);if(tab===10&&gs===subject)draw()
+ }catch(e){say("Не получилось открыть фото. Попробуй сделать скриншот.")}}
 document.addEventListener("change",e=>{if(e.target.id==="gphoto"&&e.target.files[0])readMarks(e.target.files[0])});
 function pill(el){const n=$("nav");if(!n.querySelector)return;el=el||n.querySelector('[aria-pressed="true"]')||n.querySelector('[data-tab="9"]');if(!el||!el.offsetWidth)return;n.style.setProperty("--x",el.offsetLeft+"px");n.style.setProperty("--w",el.offsetWidth+"px")}
 {const n=$("nav");let down=false,moved=false,x0=0,on=null,eat=false;
  const near=x=>[...n.querySelectorAll("button")].reduce((a,b)=>{const d=e=>{const r=e.getBoundingClientRect();return Math.abs(r.left+r.width/2-x)};return !a||d(b)<d(a)?b:a},null);
- n.addEventListener?.("pointerdown",e=>{down=true;moved=false;x0=e.clientX});
- n.addEventListener?.("pointermove",e=>{if(!down||!moved&&Math.abs(e.clientX-x0)<8)return;if(!moved){moved=true;n.setPointerCapture(e.pointerId);n.classList.add("drag")}on=near(e.clientX);const r=n.getBoundingClientRect(),w=on.offsetWidth;n.style.setProperty("--w",w+"px");n.style.setProperty("--x",Math.max(4,Math.min(r.width-w-4,e.clientX-r.left-w/2))+"px")});
- const end=e=>{if(!down)return;down=false;n.classList?.remove("drag");if(!moved)return;eat=true;setTimeout(()=>eat=false,80);if(e.type==="pointercancel")return pill();tab=+on.dataset.tab;if(tab===1){pick=start=0;stripX=null}draw()};
+ let rc,bw=0,lx=0,raf=0;
+ n.addEventListener?.("pointerdown",e=>{down=true;moved=false;x0=lx=e.clientX});
+ n.addEventListener?.("pointermove",e=>{if(!down)return;lx=e.clientX;if(!moved){if(Math.abs(lx-x0)<8)return;moved=true;n.setPointerCapture(e.pointerId);rc=n.getBoundingClientRect();bw=n.querySelector("button").offsetWidth;n.style.setProperty("--w",bw+"px");n.classList.add("drag")}
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;n.style.setProperty("--x",Math.max(6,Math.min(rc.width-bw-6,lx-rc.left-bw/2))+"px")})});
+ const end=e=>{if(!down)return;down=false;n.classList?.remove("drag");if(!moved)return;cancelAnimationFrame(raf);raf=0;eat=true;setTimeout(()=>eat=false,80);if(e.type==="pointercancel")return pill();tab=+near(lx).dataset.tab;if(tab===1){pick=start=0;stripX=null}draw()};
  n.addEventListener?.("pointerup",end);n.addEventListener?.("pointercancel",end);
  n.addEventListener?.("click",e=>{if(eat){e.stopPropagation();e.preventDefault()}},true)}
 function profile(){if(only)return account()+`<button class="link" data-a="back">Назад</button>`;return account()+`<div class="row two"><button class="big" data-tab="10">Посмотреть оценки</button><button class="big" data-tab="12">Статистика</button></div>`+"<h3>Учёба и каникулы</h3>"+'<div class="sh-hol">'+rest()+"</div>"}
