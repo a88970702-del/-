@@ -241,6 +241,13 @@ nav button,[data-theme=dark] nav button,nav button[aria-pressed=true],[data-them
 .card3>i{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;font-style:normal;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(145deg,#5aaaff,#1d6fe0);color:#fff}
 .card3>i+i{background:#fff;box-shadow:inset 0 0 0 2px #8cc4ff;transform:rotateY(180deg)}.ok .card3>i+i{background:#cfe5ff}.grid button .card3 .i{filter:none}
 .grid.deal button{animation:up .5s var(--d) both}
+.big,.two button,#side .row button,#side .acts button,[data-theme=dark] #side .acts button,.big[data-a]{background:#fff;color:#1d6fe0;border:2px solid #fff;border-radius:30px;font-weight:800;box-shadow:0 6px 16px #1d6fe038,inset 0 -3px 8px #1d6fe01c}
+#side .row button[aria-pressed=true]{background:linear-gradient(#5aaaff,#1d6fe0);color:#fff;border-color:#fff}
+.sh-stat svg.i,[data-theme=dark] .sh-stat svg.i{stroke:#1d6fe0;filter:none}.sh-stat svg.i .a,[data-theme=dark] .sh-stat svg.i .a{fill:#9cccff}
+nav::before,[data-theme=dark] nav::before{background:linear-gradient(135deg,#ffffffd9,#9cccff40 45%,#ffffff99);border:1px solid #fff;box-shadow:inset 0 2px 3px #fff,inset 0 -5px 10px #5aaaff66,0 4px 14px #1d6fe040;backdrop-filter:blur(6px) saturate(2);-webkit-backdrop-filter:blur(6px) saturate(2);transition:transform .5s cubic-bezier(.3,1.5,.45,1),width .3s,scale .25s}
+nav.drag::before{scale:1.14 1.2;transition:transform .12s,scale .25s;background:linear-gradient(135deg,#ffffff8c,#9cccff33 45%,#ffffff59)}
+[data-theme=dark] nav::before{background:linear-gradient(135deg,#ffffff40,#ffffff14 45%,#ffffff2e);border-color:#ffffff55}
+nav button{z-index:1}
 </style></head><body>
 <div class="blob" style="width:220px;height:220px;background:#7cc4ff;top:-40px;left:-60px"></div><div class="blob" style="width:260px;height:260px;background:#b9d4ff;bottom:60px;right:-90px"></div>
 <main><div class="brand">Мой дневник</div><h1><span id="title"></span><small id="date"></small></h1><div id="view"></div></main><div id="welcome"><h2>Мой дневник</h2><button data-a="start">Войти или зарегистрироваться</button><button data-a="later">Позже</button></div><button id="burger" data-a="menu" aria-label="Меню" hidden>☰</button><div id="shade" hidden></div><aside id="side" aria-label="Меню"></aside><div id="lock" hidden></div><div id="hello" role="status"></div><nav id="nav"></nav>
@@ -394,7 +401,7 @@ function extra(b){
  if(x.a==="bye"){$("lock").insertAdjacentHTML("beforeend",'<div class="ask" role="alertdialog" aria-label="Выйти из приложения?"><div><b>Выйти из приложения?</b><button data-a="exit">Выйти</button><button data-a="stay">Остаться</button></div></div>');return true}
  if(x.a==="stay"){b.closest(".ask").remove();return true}
  if(x.a==="exit"){b.closest(".ask").remove();buf="";dots();window.close();setTimeout(()=>{if(lmode)paintLock("Смахни вверх, чтобы закрыть приложение")},300);return true}
- if(x.a==="forgot"){if(!sure){sure=true;paintLock();return true}try{["pin","user","marks","sched","trains","ava","packed"].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload();return true}
+ if(x.a==="forgot"){if(!sure){sure=true;paintLock();return true}try{["fails","until","pin","user","marks","sched","trains","ava","packed"].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload();return true}
  if(x.gt){gtype=x.gt;half=0;draw();return true}
  if(x.gk){gk=+x.gk;draw();return true}
  if(x.gs){gmsg="";gs=x.gs;tab=10;pend=[];half=0;draw();return true}
@@ -543,37 +550,56 @@ document.addEventListener("change",async e=>{if(e.target.id!=="avaf"||!e.target.
 let pin="",lmode="",buf="",first="",sure=false;try{pin=localStorage.pin||""}catch(e){}
 function paintLock(msg){const l=$("lock"),t=lmode==="unlock"?"Введите код":lmode==="off"?"Введите код, чтобы убрать":first?"Повторите код":"Придумайте код";
  if(!l.querySelector(".pad"))l.innerHTML=`<div class="who2"><svg class="i" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="18" r="7"/><path d="M9 39q3-11 15-11t15 11"/></svg><b>${esc(user?.fn||"")}</b></div><h2></h2><div class="dots">${"<i></i>".repeat(4)}</div><p></p><div class="pad">${[1,2,3,4,5,6,7,8,9].map(k=>`<button data-k="${k}">${k}</button>`).join("")}<button class="txt" data-a="${lmode==="unlock"?"bye":"pincancel"}">${lmode==="unlock"?"Выйти":"Отмена"}</button><button data-k="0">0</button><button data-k="←" aria-label="Стереть">←</button></div>`;
- l.querySelector("h2").textContent=t;l.querySelector("p").textContent=sure?"Все данные дневника сотрутся. Нажми ещё раз":msg||"";if(lmode==="unlock"&&tries>=5)l.querySelector("p").insertAdjacentHTML("beforeend",'<button class="link" data-a="forgot">Забыл код? Стереть данные</button>');dots();
- if(msg){const d=l.querySelector(".dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}}
+ l.querySelector("h2").textContent=t;const left=Math.ceil((until-Date.now())/1000);if(left>0)msg=`Дневник заблокирован из-за ошибок. Подожди ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;l.querySelector("p").textContent=sure?"Все данные дневника сотрутся. Нажми ещё раз":msg||"";if(lmode==="unlock"&&tries>=5)l.querySelector("p").insertAdjacentHTML("beforeend",'<button class="link" data-a="forgot">Забыл код? Стереть данные</button>');dots();
+ if(msg&&!(left>0)){const d=l.querySelector(".dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake")}}
 function dots(){$("lock").querySelectorAll(".dots i").forEach((e,i)=>{e.classList.toggle("f",i<buf.length);e.classList.toggle("new",i===buf.length-1)})}
 function lock(m){lmode=m;buf="";first="";sure=false;const l=$("lock");l.hidden=false;l.className="";l.innerHTML="";paintLock()}
 let lastWait=0;
-function unlock(){lmode="";tries=0;const l=$("lock");l.className="load";
+function unlock(){lmode="";const l=$("lock");l.className="load";
  l.innerHTML='<h2 class="lt" role="status">Проверяем код</h2><svg class="ring2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" pathLength="100"/></svg>';
  const w=[3000,3500,4000,4500,5000].filter(x=>x!==lastWait);lastWait=w[Math.random()*w.length|0];
  l.querySelector(".ring2 circle").animate([{strokeDashoffset:100},{strokeDashoffset:0}],{duration:lastWait,easing:"cubic-bezier(.45,.05,.4,1)",fill:"forwards"});
  const say=t=>{const e=l.querySelector(".lt");if(e){e.textContent=t;e.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],300)}};
  setTimeout(()=>say("Загружаем уроки"),lastWait/3);setTimeout(()=>say("Открываем дневник"),lastWait*2/3);
  setTimeout(()=>{tab=0;shown="";draw();l.className="load gone";setTimeout(()=>l.hidden=true,600)},lastWait+250)}
-function key(k){if(!lmode||buf.length>3&&k!=="←")return;buf=k==="←"?buf.slice(0,-1):buf+k;dots();if(buf.length<4)return;
+function key(k){if(!lmode||Date.now()<until&&lmode!=="set"||buf.length>3&&k!=="←")return;buf=k==="←"?buf.slice(0,-1):buf+k;dots();if(buf.length<4)return;
  setTimeout(()=>{if(buf.length<4||!lmode)return;const c=buf;buf="";
   if(lmode==="set"){if(!first){first=c;return paintLock()}if(c!==first){first="";return paintLock("Коды не совпали")}pin=c;try{localStorage.pin=pin}catch(e){}}
-  else if(c!==pin){tries++;return paintLock("Неверный код")}
-  else if(lmode==="unlock")return unlock();
+  else if(c!==pin){tries++;const w=tries===5?60:tries===8?120:tries>=11&&(tries-11)%3===0?600:0;if(w)until=Date.now()+w*1000;keep();return paintLock("Неверный код")}
+  else if(lmode==="unlock"){tries=until=0;keep();return unlock()}
   else{pin="";try{localStorage.removeItem("pin")}catch(e){}}
   lmode="";$("lock").hidden=true;draw()},450)}
 let away=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)away=Date.now();else if(pin&&away&&Date.now()-away>60000)lock("unlock")});
 let stripX=null;
 function strip(){const s=$("view").querySelector?.(".strip");if(!s)return;const on=s.querySelector('[aria-pressed="true"]');
  s.scrollLeft=stripX??(on?on.offsetLeft-s.offsetLeft-s.clientWidth/2+on.clientWidth/2:0);s.onscroll=()=>stripX=s.scrollLeft}
-let tries=0;
+let tries=0,until=0;try{tries=+localStorage.fails||0;until=+localStorage.until||0}catch(e){}
+const keep=()=>{try{localStorage.fails=tries;localStorage.until=until}catch(e){}};
+setInterval(()=>{if(lmode!=="unlock"&&lmode!=="off"||!until)return;if(Date.now()>=until){until=0;keep();paintLock("Можно попробовать ещё раз")}else paintLock()},1000);
 let gmsg="";
+function squares(px,W,H){let best=[];for(let x=Math.round(W*.08);x<W*.11;x++){const out=[];let run=0;for(let y=0;y<=H;y++){const i=(y*W+x)*4,r=px[i],b=px[i+2];if(y<H&&b>190&&b-r>25){run++}else{if(run>W*.03&&run<W*.12)out.push([x,y-run/2]);run=0}}if(out.length>best.length)best=out}return best}
+function crop(c,x,y,w,h,invert){const o=document.createElement("canvas");o.width=w*3+60;o.height=h*3+60;const g2=o.getContext("2d");g2.fillStyle="#fff";g2.fillRect(0,0,o.width,o.height);g2.drawImage(c,x,y,w,h,30,30,w*3,h*3);
+ const d=g2.getImageData(0,0,o.width,o.height),p=d.data;
+ for(let row=0;row<o.height;row++){const s=row*o.width*4;let a=-1,z=-1;if(invert)for(let q=0;q<o.width;q++)if(p[s+q*4+2]>150&&p[s+q*4]<80){if(a<0)a=q;z=q}
+  for(let q=0;q<o.width;q++){const n=s+q*4,ink=invert?a>=0&&q>a&&q<z&&p[n]>170&&p[n+1]>170:p[n]<120&&p[n+2]<150;p[n]=p[n+1]=p[n+2]=ink?0:255}}
+ g2.putImageData(d,0,0);return o}
+async function readJournal(file,w,say){const img=await createImageBitmap(file),c=document.createElement("canvas");c.width=1179;c.height=Math.round(img.height*1179/img.width);const g2=c.getContext("2d");g2.drawImage(img,0,0,c.width,c.height);
+ const px=g2.getImageData(0,0,c.width,c.height).data,found=[];let bad=0;
+ for(const[x,y]of squares(px,c.width,c.height)){say(`Читаю оценку ${found.length+1}…`);
+  await w.setParameters({tessedit_pageseg_mode:"10",tessedit_char_whitelist:"2345"});
+  const v=+((await w.recognize(crop(c,x+30,y-35,70,70))).data.text.match(/[2-5]/)||[0])[0];if(!v){bad++;continue}
+  const bx=Math.round(x+72),by=Math.round(y+28),bw=70,bh=46;let blue=0;for(let j=by;j<by+bh;j++)for(let i=bx;i<bx+bw;i++){const q=(j*c.width+i)*4;if(px[q+2]>150&&px[q]<80)blue++}
+  let k=1;if(blue>bw*bh*.3){await w.setParameters({tessedit_pageseg_mode:"7",tessedit_char_whitelist:"12345,."});const t=(await w.recognize(crop(c,bx,by,bw,bh,true))).data.text.replace(",",".").trim();k=+t;if(t==="15")k=1.5;if(![1.5,2,2.5,3,4,5].includes(k)){k=1;bad++}}
+  found.push({v,k,t:k>=2?"k":"o"})}
+ return{found,bad}}
 async function readMarks(file){const subject=gs,say=t=>{gmsg=t;const e=$("gst");if(e)e.textContent=t};
  try{say("Читаю оценки…");
   if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
   const img=await createImageBitmap(file),k=Math.min(3,Math.max(1,1600/img.width)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;
   const x=c.getContext("2d");x.filter="grayscale(1) contrast(1.4)";x.drawImage(img,0,0,c.width,c.height);
-  const w=await Tesseract.createWorker("eng");await w.setParameters({tessedit_pageseg_mode:"11"});const text=(await w.recognize(c)).data.text;await w.terminate();
+  const w=await Tesseract.createWorker("eng");const j=await readJournal(file,w,say);
+  if(j.found.length){await w.terminate();marks[subject]=j.found;pend=[];try{localStorage.marks=JSON.stringify(marks)}catch(e){}say(`Загружено оценок: ${j.found.length}, они заменили старые.${j.bad?" Не все цифры прочитались, сверь с журналом.":" Сверь с журналом."}`);if(tab===10&&gs===subject)draw();return}
+  await w.setParameters({tessedit_pageseg_mode:"11",tessedit_char_whitelist:""});const text=(await w.recognize(c)).data.text;await w.terminate();
   if(gs!==subject)return;
   const found=text.split(/[\s,;|]+/).filter(t=>/^[2-5](\/[2-5])?$/.test(t)).map(t=>{const[v,v2]=t.split("/").map(Number);return v2?{v,v2,k:1,t:"d"}:{v,k:1,t:"o"}});
   pend=found;say(found.length?`Нашёл оценок: ${found.length}. Проверь, нажми на лишнюю, чтобы убрать, и сохрани.`:"Не нашёл оценок. Обрежь фото так, чтобы были видны только они.");
