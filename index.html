@@ -279,9 +279,13 @@ button:not(.pad button):not(nav button):not(.board button):not(.grid button):not
 .tick{width:30px;height:30px;margin-left:auto;flex:none;fill:#e3f1ff;stroke:#1d6fe0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tick circle{stroke-width:2.5}
 #view .item.now{background:#b9d9ff}
 .past{position:relative}.row .day.past::after,.mon button.past::after{content:"✓";position:absolute;font-size:10px;font-weight:900;color:#1d6fe0}.row .day.past::after{left:6px;top:4px}.mon button.past::after{right:3px;bottom:0}.day.past[aria-pressed=true]::after{color:#fff}
+.row .day.past::after,.mon button.past::after{content:none!important}
+.item .tick{fill:none;stroke:#1d6fe0;stroke-width:4;width:30px;height:30px}.item .tick circle{display:none}
+#view .row.strip{background:none;border:0;box-shadow:none;margin:0 -16px;padding:8px 16px 12px}
+#view .row.strip button.day{box-shadow:0 2px 6px #1d6fe026,inset 0 1px 2px #fff!important}
 </style></head><body>
 <div class="blob" style="width:220px;height:220px;background:#7cc4ff;top:-40px;left:-60px"></div><div class="blob" style="width:260px;height:260px;background:#b9d4ff;bottom:60px;right:-90px"></div>
-<main><div class="brand">Мой дневник</div><h1><span id="title"></span><small id="date"></small></h1><div id="view"></div></main><div id="welcome"><h2>Мой дневник</h2><button data-a="start">Войти или зарегистрироваться</button><button data-a="later">Позже</button></div><button id="burger" data-a="menu" aria-label="Меню" hidden>☰</button><div id="shade" hidden></div><aside id="side" aria-label="Меню"></aside><div id="lock" hidden></div><div id="hello" role="status"></div><nav id="nav"></nav>
+<main><div class="brand">Мой дневник</div><small style="display:block;color:#7a93bd;margin:-4px 0 4px">версия 29.12</small><h1><span id="title"></span><small id="date"></small></h1><div id="view"></div></main><div id="welcome"><h2>Мой дневник</h2><button data-a="start">Войти или зарегистрироваться</button><button data-a="later">Позже</button></div><button id="burger" data-a="menu" aria-label="Меню" hidden>☰</button><div id="shade" hidden></div><aside id="side" aria-label="Меню"></aside><div id="lock" hidden></div><div id="hello" role="status"></div><nav id="nav"></nav>
 <script>
 const T={1:["08:00","08:40"],2:["09:00","09:40"],3:["10:00","10:40"],4:["10:55","11:35"],5:["11:50","12:30"],6:["12:40","13:20"],7:["13:35","14:15"],8:["14:35","15:15"],9:["15:30","16:10"],10:["16:25","17:05"],11:["17:15","17:55"],12:["18:05","18:45"]};
 const R=["Русский язык","305д"],M=["Математика","208д"],L=["Литература","305д"],I=["История","202д"],F=["Физкультура","Хореография"];
